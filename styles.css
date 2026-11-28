@@ -44,8 +44,33 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
   justify-items: center;
   gap: clamp(2rem, 5vw, 4rem);
   min-height: 92svh;
-  padding-block: clamp(3.75rem, 8svh, 7rem);
+  padding-block: clamp(5rem, 10svh, 7rem) clamp(3.75rem, 8svh, 7rem);
 }
+.language-switch {
+  position: absolute;
+  z-index: 1;
+  inset: 1.1rem 1.35rem auto auto;
+  display: flex;
+  gap: .125rem;
+  padding: .125rem;
+  border: 1px solid #e9c88e65;
+  border-radius: 2rem;
+  background: var(--wine);
+}
+.language-switch button {
+  min-height: 44px;
+  min-width: 50px;
+  padding: 0 .7rem;
+  border: 0;
+  border-radius: 2rem;
+  background: transparent;
+  color: var(--ivory);
+  cursor: pointer;
+  font: 600 .875rem/1 "DM Sans", system-ui, sans-serif;
+}
+.language-switch button[lang="hi"] { font-family: "Noto Sans Devanagari", system-ui, sans-serif; }
+.language-switch button[aria-pressed="true"] { background: var(--light-gold); color: var(--wine); }
+.language-switch button:focus-visible { outline: 2px solid var(--ivory); outline-offset: 3px; }
 .cover-copy { text-align: center; min-width: 0; }
 .eyebrow, .cover-date { font-size: .875rem; letter-spacing: .17em; text-transform: uppercase; }
 .eyebrow { color: var(--light-gold); margin-bottom: 1.55rem; }
@@ -139,6 +164,16 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 .closing-copy { margin: 1rem auto 0; max-width: 32ch; }
 .deadline { margin-top: 1rem; color: var(--light-gold); }
 .signoff { margin-top: 3rem; color: var(--light-gold); font: 500 italic 1.65rem/1.15 var(--heading); }
+
+html[lang="hi"] {
+  --heading: "Noto Serif Devanagari", serif;
+  --body: "Noto Sans Devanagari", system-ui, sans-serif;
+}
+html[lang="hi"] :is(h1, h2, h3) { line-height: 1.28; letter-spacing: normal; }
+html[lang="hi"] .cover h1 { font-size: clamp(2.55rem, 8vw, 6rem); }
+html[lang="hi"] .cover h1 em { font-style: normal; font-size: .52em; }
+html[lang="hi"] :is(.eyebrow, .cover-date) { letter-spacing: normal; }
+html[lang="hi"] :is(.invitation-body, .signoff) { font-style: normal; line-height: 1.5; }
 
 @media (min-width: 50rem) {
   .cover-content.has-portrait { grid-template-columns: 1.1fr .9fr; }

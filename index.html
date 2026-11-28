@@ -8,23 +8,27 @@
   <title>Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script defer src="wedding-config.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#invitation">Skip to invitation</a>
+  <a class="skip-link" href="#invitation" data-copy="skip">Skip to invitation</a>
   <main>
     <header class="cover" id="top">
+      <div class="language-switch" role="group" aria-label="Language / भाषा" hidden>
+        <button type="button" lang="en" value="en" aria-pressed="true">English</button>
+        <button type="button" lang="hi" value="hi" aria-pressed="false">हिन्दी</button>
+      </div>
       <div class="cover-content wrap">
         <div class="cover-copy">
-          <p class="eyebrow">Together with our families</p>
-          <h1><span data-field="partnerOne">[Partner One]</span><em>&amp;</em><span data-field="partnerTwo">[Partner Two]</span></h1>
+          <p class="eyebrow" data-copy="eyebrow">Together with our families</p>
+          <h1><span data-field="partnerOne">[Partner One]</span><em data-copy="and">&amp;</em><span data-field="partnerTwo">[Partner Two]</span></h1>
           <span class="ornament" aria-hidden="true">✦</span>
           <p class="cover-date" data-field="date">[Wedding Date]</p>
           <p class="cover-place" data-field="city">[City, Region]</p>
-          <a class="cover-link" href="#invitation">Read the invitation</a>
+          <a class="cover-link" href="#invitation" data-copy="read">Read the invitation</a>
         </div>
         <figure class="portrait" id="cover-portrait" hidden>
           <div class="portrait-image"><img id="cover-image" width="850" height="1062" alt=""></div>
@@ -35,7 +39,7 @@
     <section class="invitation paper">
       <div class="invitation-content wrap" id="invitation">
         <span class="ornament" aria-hidden="true">✦</span>
-        <h2>The Invitation</h2>
+        <h2 data-copy="invitation">The Invitation</h2>
         <p class="invitation-body" data-field="invitation"></p>
       </div>
     </section>
@@ -44,7 +48,7 @@
       <div class="wrap">
         <header class="section-heading">
           <span class="ornament" aria-hidden="true">✦</span>
-          <h2 id="celebrations-title">The Celebrations</h2>
+          <h2 id="celebrations-title" data-copy="celebrations">The Celebrations</h2>
         </header>
         <ol class="event-list" id="event-list"></ol>
         <template id="event-template">
@@ -63,23 +67,23 @@
 
     <section class="venue paper" aria-labelledby="venue-title">
       <div class="venue-content wrap">
-        <h2 id="venue-title">Getting There</h2>
+        <h2 id="venue-title" data-copy="venue">Getting There</h2>
         <h3 data-field="venueName">[Venue Name]</h3>
         <p data-field="venueAddress">[Full Address]</p>
-        <a class="button button-outline" id="map-link" role="link" aria-disabled="true" aria-describedby="map-status">Open in Maps</a>
-        <p class="preview-status" id="map-status">Map link pending</p>
+        <a class="button button-outline" id="map-link" role="link" aria-disabled="true" aria-describedby="map-status" data-copy="map">Open in Maps</a>
+        <p class="preview-status" id="map-status" data-copy="mapPending">Map link pending</p>
       </div>
     </section>
 
     <section class="closing" aria-labelledby="rsvp-title">
       <div class="closing-content wrap">
         <span class="ornament" aria-hidden="true">✦</span>
-        <h2 id="rsvp-title">Kindly RSVP</h2>
+        <h2 id="rsvp-title" data-copy="rsvpHeading">Kindly RSVP</h2>
         <p class="closing-copy" data-field="rsvpMessage"></p>
-        <p class="deadline">Reply by <span data-field="rsvpDeadline">[RSVP Deadline]</span></p>
-        <a class="button button-gold" id="rsvp-link" role="link" aria-disabled="true" aria-describedby="rsvp-status">RSVP</a>
-        <p class="preview-status" id="rsvp-status">RSVP link pending</p>
-        <p class="signoff"><span data-field="partnerOne">[Partner One]</span> &amp; <span data-field="partnerTwo">[Partner Two]</span></p>
+        <p class="deadline"><span data-copy="replyBy">Reply by</span> <span data-field="rsvpDeadline">[RSVP Deadline]</span></p>
+        <a class="button button-gold" id="rsvp-link" role="link" aria-disabled="true" aria-describedby="rsvp-status" data-copy="rsvp">RSVP</a>
+        <p class="preview-status" id="rsvp-status" data-copy="rsvpPending">RSVP link pending</p>
+        <p class="signoff"><span data-field="partnerOne">[Partner One]</span> <span data-copy="and">&amp;</span> <span data-field="partnerTwo">[Partner Two]</span></p>
       </div>
     </section>
   </main>

@@ -20,4 +20,21 @@ window.weddingDetails = {
   rsvpMessage: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
   rsvpDeadline: "[RSVP Deadline]",
   rsvpUrl: "",
+  hindi: {
+    partnerOne: "[पहला नाम]",
+    partnerTwo: "[दूसरा नाम]",
+    date: "[विवाह की तिथि]",
+    city: "[शहर, राज्य]",
+    invitation: "[यहाँ विवाह का निमंत्रण संदेश लिखें।]",
+    coverImageAlt: "सांझ के समय बलुआ पत्थर की मेहराब के नीचे खड़ा एक जोड़ा",
+    events: [
+      { name: "[पहला समारोह]", date: "[तिथि]", time: "[समय]", venue: "[स्थान]", description: "[यहाँ समारोह का विवरण लिखें।]" },
+      { name: "[दूसरा समारोह]", date: "[तिथि]", time: "[समय]", venue: "[स्थान]", description: "[यहाँ समारोह का विवरण लिखें।]" },
+      { name: "[तीसरा समारोह]", date: "[तिथि]", time: "[समय]", venue: "[स्थान]", description: "[यहाँ समारोह का विवरण लिखें।]" },
+    ],
+    venueName: "[स्थल का नाम]",
+    venueAddress: "[पूरा पता]",
+    rsvpMessage: "[यहाँ उपस्थिति की पुष्टि के लिए संदेश लिखें।]",
+    rsvpDeadline: "[अंतिम तिथि]",
+  },
 };
