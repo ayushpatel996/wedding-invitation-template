@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#48131e">
+  <meta name="description" content="A mobile-first wedding invitation template.">
+  <title>Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="wedding-config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#invitation">Skip to invitation</a>
+  <main>
+    <header class="cover" id="top">
+      <div class="cover-content wrap">
+        <div class="cover-copy">
+          <p class="eyebrow">Together with our families</p>
+          <h1><span data-field="partnerOne">[Partner One]</span><em>&amp;</em><span data-field="partnerTwo">[Partner Two]</span></h1>
+          <span class="ornament" aria-hidden="true">✦</span>
+          <p class="cover-date" data-field="date">[Wedding Date]</p>
+          <p class="cover-place" data-field="city">[City, Region]</p>
+          <a class="cover-link" href="#invitation">Read the invitation</a>
+        </div>
+        <figure class="portrait" id="cover-portrait" hidden>
+          <div class="portrait-image"><img id="cover-image" width="850" height="1062" alt=""></div>
+        </figure>
+      </div>
+    </header>
+
+    <section class="invitation paper">
+      <div class="invitation-content wrap" id="invitation">
+        <span class="ornament" aria-hidden="true">✦</span>
+        <h2>The Invitation</h2>
+        <p class="invitation-body" data-field="invitation"></p>
+      </div>
+    </section>
+
+    <section class="celebrations paper" id="celebrations" aria-labelledby="celebrations-title">
+      <div class="wrap">
+        <header class="section-heading">
+          <span class="ornament" aria-hidden="true">✦</span>
+          <h2 id="celebrations-title">The Celebrations</h2>
+        </header>
+        <ol class="event-list" id="event-list"></ol>
+        <template id="event-template">
+          <li class="event">
+            <span class="event-marker" aria-hidden="true">✦</span>
+            <div class="event-card">
+              <h3></h3>
+              <p class="event-time"></p>
+              <p class="event-venue"></p>
+              <p class="event-description"></p>
+            </div>
+          </li>
+        </template>
+      </div>
+    </section>
+
+    <section class="venue paper" aria-labelledby="venue-title">
+      <div class="venue-content wrap">
+        <h2 id="venue-title">Getting There</h2>
+        <h3 data-field="venueName">[Venue Name]</h3>
+        <p data-field="venueAddress">[Full Address]</p>
+        <a class="button button-outline" id="map-link" role="link" aria-disabled="true" aria-describedby="map-status">Open in Maps</a>
+        <p class="preview-status" id="map-status">Map link pending</p>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="rsvp-title">
+      <div class="closing-content wrap">
+        <span class="ornament" aria-hidden="true">✦</span>
+        <h2 id="rsvp-title">Kindly RSVP</h2>
+        <p class="closing-copy" data-field="rsvpMessage"></p>
+        <p class="deadline">Reply by <span data-field="rsvpDeadline">[RSVP Deadline]</span></p>
+        <a class="button button-gold" id="rsvp-link" role="link" aria-disabled="true" aria-describedby="rsvp-status">RSVP</a>
+        <p class="preview-status" id="rsvp-status">RSVP link pending</p>
+        <p class="signoff"><span data-field="partnerOne">[Partner One]</span> &amp; <span data-field="partnerTwo">[Partner Two]</span></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
