@@ -21,12 +21,22 @@ The site uses plain HTML, CSS, and JavaScript with no build step. GSAP and fonts
 ## Customize
 
 1. Edit [`wedding-config.js`](wedding-config.js) to replace the names, date, venue, and invitation copy.
-2. Update `events` and the corresponding `hindi.events` entries in the same order. Missing Hindi fields fall back to English.
+2. Add, remove, or reorder whole entries in `events`. Give each event a unique `id` and keep its `en` and `hi` text together. Missing Hindi fields fall back to English.
 3. Replace [`wedding-portrait.jpg`](wedding-portrait.jpg) or update the image path and alt text in the configuration. The cover uses a 4:5 crop.
 4. Set `mapUrl` and `rsvpUrl` to full HTTPS links. Leave them blank to show the placeholder buttons. Both languages share these links.
 
-Edit [`styles.css`](styles.css) for the palette and typography, or [`app.js`](app.js) for the scroll transitions and language controls.
+Edit [`styles.css`](styles.css) for the palette and typography, [`motion.js`](motion.js) for scroll transitions, and [`app.js`](app.js) for language controls and rendering.
+
+## Checks
+
+Run the checks with Node.js from the project directory.
+
+```sh
+node --test
+```
 
 ## Deployment
 
 GitHub Pages publishes this project from the root of `main`. Changes to that branch deploy automatically. The site and its files are public, so only include details you want visitors to see.
+
+When changing a local stylesheet or script, update the shared asset version in [`index.html`](index.html) so Pages loads the matching files together.
